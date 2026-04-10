@@ -1,7 +1,7 @@
 import java.util.HashSet;
 import java.util.Set;
 
-public class trainconsistentmanagementapp {
+public class TrainConsistentManagementApp {
 
     public static void main(String[] args) {
 
