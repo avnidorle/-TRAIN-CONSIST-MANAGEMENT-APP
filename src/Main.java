@@ -1,28 +1,41 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+
+class Bogie {
+    private String name;
+    private int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + "(" + capacity + ")";
+    }
+}
 
 public class TrainConsistentManagementApp {
 
     public static void main(String[] args) {
 
-        // Welcome Message
-        System.out.println("=== Train Consist Management App ===");
+        // Step 1: Create list
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Create HashMap for bogie-capacity mapping
-        HashMap<String, Integer> bogieCapacity = new HashMap<>();
+        // Step 2: Add bogies
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 50));
+        bogies.add(new Bogie("First Class", 24));
 
-        // 🔹 Insert bogie-capacity pairs
-        bogieCapacity.put("Sleeper", 72);
-        bogieCapacity.put("AC Chair", 50);
-        bogieCapacity.put("First Class", 30);
+        // Step 3: Sort using Comparator
+        bogies.sort(Comparator.comparingInt(Bogie::getCapacity));
 
-        // 🔹 Display all bogies with capacity
-        System.out.println("\nBogie Capacity Details:");
-
-        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
-            System.out.println(entry.getKey() + " -> " + entry.getValue());
-        }
-
-        // Program continues...
+        // Step 4: Display sorted bogies
+        System.out.println("Bogies Sorted by Capacity:");
+        System.out.println(bogies);
     }
 }
